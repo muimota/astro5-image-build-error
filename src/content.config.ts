@@ -4,7 +4,7 @@ import { glob } from "astro/loaders";
 const images = defineCollection({
   loader: async () => {
     const imageImports = Object.entries(
-      import.meta.glob("./assets/gallery/*.jpg", { eager: true })
+      import.meta.glob("@gallery/*.jpg", { eager: true })
     );
 
     const items = imageImports.map(([filepath, imageImport]) => {
