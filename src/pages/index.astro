@@ -2,19 +2,24 @@
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import { importFiles } from "../utils/utils";
 
-const images = await getCollection("images");
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const filepaths = (await getCollection("imagesPaths")).map(
+  (imagePath) => imagePath.data.filepath
+);
+
+const images = await importFiles(filepaths);
+
+console.log(images);
 ---
 
 <Layout>
   {
-    images.map(async (image) => {
+    images.map(async ([filepath, image]) => {
       return (
         <Image
           class="square-image"
-          src={image.data.image}
+          src={image.default}
           width={256}
           alt="Una descripción de mi imagen."
         />

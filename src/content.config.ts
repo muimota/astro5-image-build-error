@@ -1,22 +1,25 @@
 import { defineCollection, z } from "astro:content";
+import path from "node:path";
 import { glob } from "astro/loaders";
 
-const images = defineCollection({
+const imagesPaths = defineCollection({
+  schema: z.object({
+    filepath: z.string(),
+  }),
+
   loader: async () => {
-    const imageImports = Object.entries(
-      import.meta.glob("@gallery/*.jpg", { eager: true })
-    );
+    const imageImports = Object.entries(import.meta.glob("@gallery/*.jpg"));
 
     const items = imageImports.map(([filepath, imageImport]) => {
-      const filename = filepath.split("/").slice(-1)[0];
+      const filename = path.basename(filepath);
 
       return {
         id: filename,
-        image: imageImport.default,
+        filepath: filepath,
       };
     });
     return items;
   },
 });
 
-export const collections = { images };
+export const collections = { imagesPaths };
